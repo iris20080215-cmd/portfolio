@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人簡歷網站 | Single Page Portfolio</title>
+  <title>?�人簡歷網�? | Single Page Portfolio</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -104,7 +104,7 @@
       border-bottom: 2px solid var(--primary-light);
     }
 
-    /* 個人資訊區塊 */
+    /* ?�人資�??��?*/
     .profile {
       display: flex;
       align-items: center;
@@ -156,7 +156,7 @@
       transform: translateY(-1px);
     }
 
-    /* 技能展示區 */
+    /* ?�?��?示�? */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -197,7 +197,7 @@
       border-radius: 999px;
     }
 
-    /* 工作／經歷時間軸 */
+    /* 工�?／�?歷�??�軸 */
     .timeline {
       border-left: 3px solid var(--primary);
       padding-left: 20px;
@@ -227,7 +227,7 @@
       font-weight: 700;
     }
 
-    /* 專案作品集展示 */
+    /* 專�?作�??��?�?*/
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -256,7 +256,7 @@
       color: var(--muted);
     }
 
-    /* 手機版響應式設計（寬度 < 600px） */
+    /* ?��??�響?��?設�?（寬�?< 600px�?*/
     @media (max-width: 600px) {
       nav {
         flex-direction: column;
@@ -293,13 +293,13 @@
   </header>
 
   <main>
-    <!-- 1. 個人資訊區塊 -->
+    <!-- 1. ?�人資�??��?-->
     <section id="about">
       <div class="profile">
         <div class="avatar">Photo</div>
         <div class="profile-info">
-          <h1>你的名字</h1>
-          <p>醫學資訊學系學生，喜歡彈吉他。</p>
+          <h1>你�??��?</h1>
+          <p>?�學資�?學系學�?，�?歡�??��???/p>
           <div class="contact-links">
             <a class="btn" href="mailto:your.email@example.com">Email: your.email@example.com</a>
             <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
@@ -308,76 +308,60 @@
       </div>
     </section>
 
-    <!-- 2. 技能展示區 -->
-    <section id="skills">
-      <h2>技能展示區（Skills）</h2>
-      <div class="skills-grid">
-        <div class="skill-item">
-          <div class="skill-top"><span>HTML / CSS</span><span>80%</span></div>
-          <div class="progress"><div class="progress-bar" style="width: 80%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-top"><span>Python / 邏輯分析</span><span>75%</span></div>
-          <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-top"><span>團隊溝通</span><span>85%</span></div>
-          <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
-        </div>
-      </div>
-    </section>
+    <!-- 2. ?�?��?示�? -->
+    <section id="skills"><h2>�ޯ�i�ܰϡ]���Ҷ��� B�^</h2><div style="display:flex;flex-wrap:wrap;gap:10px;"><span class="btn">HTML / CSS</span><span class="btn">Python / �޿���R</span><span class="btn">�ζ����q�P²��</span><span class="btn">Git / GitHub</span></div></section>
 
-    <!-- 3. 工作／經歷時間軸 -->
+    <!-- 3. 工�?／�?歷�??�軸 -->
     <section id="experience">
-      <h2>工作／經歷時間軸（Experience）</h2>
+      <h2>工�?／�?歷�??�軸（Experience�?/h2>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="period">國中時期</div>
-          <h3>國中學習與活動經歷</h3>
-          <p>參與校內課程與活動，培養基礎觀察力與時間管理習慣。</p>
+          <div class="period">?�中?��?</div>
+          <h3>?�中學�??�活?��?�?/h3>
+          <p>?��??�內課�??�活?��??��??��?觀察�??��??�管?��???�?/p>
         </div>
         <div class="timeline-item">
-          <div class="period">高中時期</div>
-          <h3>高中課程、社團或比賽經歷</h3>
-          <p>參與課程專題、分組報告與校內外活動，練習跨團隊合作。</p>
+          <div class="period">高中?��?</div>
+          <h3>高中課�??�社?��?比賽經歷</h3>
+          <p>?��?課�?專�??��?組報?��??�內外活?��?練�?跨�??��?作�?/p>
         </div>
         <div class="timeline-item">
-          <div class="period">大一時期</div>
-          <h3>大學課程與實作專案</h3>
-          <p>學習程式設計、資料分析，累積實作作品。</p>
+          <div class="period">大�??��?</div>
+          <h3>大學課�??�實作�?�?/h3>
+          <p>學�?程�?設�??��??��??��?累�?實�?作�???/p>
         </div>
       </div>
     </section>
 
-    <!-- 4. 專案作品集展示 -->
+    <!-- 4. 專�?作�??��?�?-->
     <section id="projects">
-      <h2>專案作品集展示（Projects）</h2>
+      <h2>專�?作�??��?示�?Projects�?/h2>
       <div class="projects-grid">
         <article class="project-card">
           <div>
-            <h3>作品一：網頁計算機</h3>
-            <p class="role">角色分工：獨立開發（介面與互動邏輯）</p>
-            <p>使用網頁技術製作的計算機工具，支援基本運算與常用功能。</p>
+            <h3>作�?一：網?��?算�?</h3>
+            <p class="role">角色?�工：獨立�??��?介面?��??��?輯�?</p>
+            <p>使用網�??�術製作�?計�?機工?��??�援?�本?��??�常?��??��?/p>
           </div>
-          <a class="btn" href="#projects">查看說明</a>
+          <a class="btn" href="#projects">?��?說�?</a>
         </article>
 
         <article class="project-card">
           <div>
-            <h3>作品二：專題或課堂報告</h3>
-            <p class="role">角色分工：資料整理與報告撰寫</p>
-            <p>針對特定主題蒐集資料、拆解邏輯並完成結構化呈現。</p>
+            <h3>作�?二�?專�??�課?�報??/h3>
+            <p class="role">角色?�工：�??�整?��??��??�寫</p>
+            <p>?��??��?主�??��?資�??��?�??輯並完�?結�??��??��?/p>
           </div>
-          <a class="btn" href="#projects">查看說明</a>
+          <a class="btn" href="#projects">?��?說�?</a>
         </article>
 
         <article class="project-card">
           <div>
-            <h3>作品三：實作小作品</h3>
-            <p class="role">角色分工：設計與實作測試</p>
-            <p>結合實作與測試調整細節，完成可展示的成果。</p>
+            <h3>作�?三�?實�?小�???/h3>
+            <p class="role">角色?�工：設計�?實�?測試</p>
+            <p>結�?實�??�測試調?�細節，�??�可展示?��??��?/p>
           </div>
-          <a class="btn" href="#projects">查看說明</a>
+          <a class="btn" href="#projects">?��?說�?</a>
         </article>
       </div>
     </section>
