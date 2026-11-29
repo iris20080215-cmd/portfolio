@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人簡歷網站 | Single Page Portfolio</title>
+  <title>鄭瑋菱 | 個人簡歷網站</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -242,7 +242,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -251,9 +251,21 @@
       box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12);
     }
 
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
     .role {
       font-size: 0.85rem;
       color: var(--muted);
+      margin: 6px 0;
     }
 
     /* 手機版響應式設計（寬度 < 600px） */
@@ -282,7 +294,7 @@
 <body>
   <header>
     <nav>
-      <a href="#about" class="brand">My Portfolio</a>
+      <a href="#about" class="brand">鄭瑋菱 | Portfolio</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -296,13 +308,13 @@
     <!-- 1. 個人資訊區塊 -->
     <section id="about">
       <div class="profile">
-        <div class="avatar">Photo</div>
+        <div class="avatar">鄭瑋菱</div>
         <div class="profile-info">
-          <h1>你的名字</h1>
-          <p>醫學資訊學系學生，喜歡彈吉他。</p>
+          <h1>鄭瑋菱</h1>
+          <p>就讀輔仁大學醫學資訊學系一年級</p>
           <div class="contact-links">
-            <a class="btn" href="mailto:your.email@example.com">Email: your.email@example.com</a>
-            <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="mailto:iris20080215@gmail.com">Email: iris20080215@gmail.com</a>
+            <a class="btn" href="https://github.com/iris20080215-cmd" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </div>
@@ -313,16 +325,16 @@
       <h2>技能展示區（Skills）</h2>
       <div class="skills-grid">
         <div class="skill-item">
-          <div class="skill-top"><span>HTML / CSS</span><span>80%</span></div>
+          <div class="skill-top"><span>團隊合作</span><span>85%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span>問題解決</span><span>80%</span></div>
           <div class="progress"><div class="progress-bar" style="width: 80%;"></div></div>
         </div>
         <div class="skill-item">
-          <div class="skill-top"><span>Python / 邏輯分析</span><span>75%</span></div>
-          <div class="progress"><div class="progress-bar" style="width: 75%;"></div></div>
-        </div>
-        <div class="skill-item">
-          <div class="skill-top"><span>團隊溝通</span><span>85%</span></div>
-          <div class="progress"><div class="progress-bar" style="width: 85%;"></div></div>
+          <div class="skill-top"><span>執行力</span><span>80%</span></div>
+          <div class="progress"><div class="progress-bar" style="width: 80%;"></div></div>
         </div>
       </div>
     </section>
@@ -344,7 +356,7 @@
         <div class="timeline-item">
           <div class="period">大一時期</div>
           <h3>大學課程與實作專案</h3>
-          <p>學習程式設計、資料分析，累積實作作品。</p>
+          <p>學習程式設計、資料分析與版本控制流程，累積實作作品。</p>
         </div>
       </div>
     </section>
@@ -355,33 +367,35 @@
       <div class="projects-grid">
         <article class="project-card">
           <div>
-            <h3>作品一：網頁計算機</h3>
-            <p class="role">角色分工：獨立開發（介面與互動邏輯）</p>
-            <p>使用網頁技術製作的計算機工具，支援基本運算與常用功能。</p>
+            <span class="tag">113-1 課程學習成果</span>
+            <h3>選修生物 — 動物體的構造與功能</h3>
+            <p class="role">角色分工：系統思考 規劃執行</p>
+            <p>進行豬心、豬腎與青蛙解剖實驗，觀察器官外部型態與內部構造差異，對照心臟、腎臟與消化循環系統功能，並從動手操作中深化理解。</p>
           </div>
-          <a class="btn" href="#projects">查看說明</a>
+          <a class="btn" href="#projects">查看成果說明</a>
         </article>
 
         <article class="project-card">
           <div>
-            <h3>作品二：專題或課堂報告</h3>
-            <p class="role">角色分工：資料整理與報告撰寫</p>
-            <p>針對特定主題蒐集資料、拆解邏輯並完成結構化呈現。</p>
+            <span class="tag">113-2 課程學習成果</span>
+            <h3>化學探究 — 不同油製成的冷製肥皂上中下層對 pH 值之影響</h3>
+            <p class="role">角色分工：團隊合作 溝通表達</p>
+            <p>以椰子油、大豆油與回鍋油製作冷製肥皂，依標準化步驟分層溶於水並以 pH 計測試酸鹼值，深入理解皂化原理、油脂性質與影響酸鹼分布的因素。</p>
           </div>
-          <a class="btn" href="#projects">查看說明</a>
+          <a class="btn" href="#projects">查看成果說明</a>
         </article>
 
         <article class="project-card">
           <div>
-            <h3>作品三：實作小作品</h3>
-            <p class="role">角色分工：設計與實作測試</p>
-            <p>結合實作與測試調整細節，完成可展示的成果。</p>
+            <span class="tag">113-1 課程學習成果</span>
+            <h3>物理探究 — 燈管靠近電漿球的距離之亮度影響</h3>
+            <p class="role">角色分工：團隊合作 問題解決</p>
+            <p>改變日光燈管與電漿球距離並以照度計測量亮度，將數據輸入 Excel 進行分析與座標函數轉換，驗證亮度與距離 3.5 次方非反比，而是與距離成反比。</p>
           </div>
-          <a class="btn" href="#projects">查看說明</a>
+          <a class="btn" href="#projects">查看成果說明</a>
         </article>
       </div>
     </section>
   </main>
 </body>
 </html>
-<!-- Skills Version A: Progress Bars -->
