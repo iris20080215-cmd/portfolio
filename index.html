@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鄭瑋菱 | 個人簡歷 Portfolio</title>
+  <style>
+    :root {
+      --bg-page: #f2f2ef;
+      --bg-card: #ffffff;
+      --bg-soft: #f8f7f3;
+      --accent-yellow: #e5b80b;
+      --accent-yellow-hover: #cfa406;
+      --text-main: #2c2c2c;
+      --text-muted: #666666;
+      --border-light: #e0dfd9;
+      --bar-track: #d9d9d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #2c2c2c;
+      border-bottom: 4px solid var(--accent-yellow);
+      padding: 0.9rem 1.5rem;
+    }
+
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent-yellow);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.4rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #eeeeee;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-yellow);
+    }
+
+    /* 主容器 */
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    section {
+      background-color: var(--bg-card);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--accent-yellow);
+    }
+
+    /* 仿照範本的左側黃色粗線標題 */
+    h2.section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      border-left: 6px solid var(--accent-yellow);
+      padding-left: 0.8rem;
+      margin-bottom: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    /* 個人資訊區塊 */
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: var(--bg-soft);
+      border: 4px solid var(--accent-yellow);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-info h1 {
+      font-size: 1.9rem;
+      color: var(--text-main);
+      border-left: 8px solid var(--accent-yellow);
+      padding-left: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      text-decoration: none;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-light);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: #1f1f1f;
+    }
+
+    /* 技能進度條區塊（芥末黃 × 淺灰雙色條） */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background-color: var(--bg-soft);
+      padding: 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      font-size: 0.98rem;
+    }
+
+    .skill-percent {
+      color: #9e7d00;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent-yellow);
+      border-radius: 999px;
+    }
+
+    /* 經歷時間軸 */
+    .timeline {
+      border-left: 3px solid var(--accent-yellow);
+      margin-left: 0.6rem;
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.95rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent-yellow);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--accent-yellow);
+    }
+
+    .timeline-date {
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      color: #1f1f1f;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.15rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 作品集卡片 */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .project-card {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-bottom: 4px solid var(--accent-yellow);
+      border-radius: 8px;
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-tag {
+      display: inline-block;
+      background-color: #2c2c2c;
+      color: var(--accent-yellow);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-role {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #8c6f00;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* 查看成果說明按鈕 */
+    .project-btn {
+      margin-top: 1rem;
+      display: inline-block;
+      background-color: #2c2c2c;
+      color: var(--accent-yellow);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .project-btn:hover {
+      background-color: var(--accent-yellow);
+      color: #1f1f1f;
+    }
+
+    /* 彈出視窗背景遮罩 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    /* 彈出視窗本體 */
+    .modal-box {
+      background-color: #ffffff;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 10px;
+      border-top: 6px solid var(--accent-yellow);
+      padding: 1.8rem;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #666666;
+    }
+
+    .modal-close:hover {
+      color: #000000;
+    }
+
+    .modal-box h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      border-left: 5px solid var(--accent-yellow);
+      padding-left: 0.7rem;
+    }
+
+    .modal-section {
+      margin-top: 1rem;
+    }
+
+    .modal-section h4 {
+      font-size: 0.98rem;
+      color: #8c6f00;
+      margin-bottom: 0.3rem;
+    }
+
+    .modal-section p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* 手機版響應式排版 */
+    @media (max-width: 600px) {
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .about-info h1 {
+        border-left: none;
+        border-bottom: 4px solid var(--accent-yellow);
+        padding-left: 0;
+        padding-bottom: 0.3rem;
+      }
+
+      .contact-list {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">鄭瑋菱 <span>PORTFOLIO</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 個人資訊 -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="avatar">
+          <img src="avatar.jpg" alt="鄭瑋菱個人照片" />
+        </div>
+        <div class="about-info">
+          <h1>鄭瑋菱</h1>
+          <p class="subtitle">輔仁大學 醫學資訊學系 一年級</p>
+          <p>對醫療科技與程式開發充滿熱忱，喜歡透過邏輯架構拆解問題，從實作中累積網頁設計、版本控制與跨領域探究經驗。</p>
+          <div class="contact-list">
+            <a class="contact-btn" href="mailto:iris20080215@gmail.com">📧 iris20080215@gmail.com</a>
+            <a class="contact-btn" href="https://github.com/iris20080215-cmd" target="_blank" rel="noopener">💻 GitHub: iris20080215-cmd</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能展示區 -->
+    <section id="skills">
+      <h2 class="section-title">專長與核心能力 Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>團隊合作</span>
+            <span class="skill-percent">85%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 85%;"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>問題解決</span>
+            <span class="skill-percent">80%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>執行力</span>
+            <span class="skill-percent">80%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 學習經歷時間軸 -->
+    <section id="experience">
+      <h2 class="section-title">學習經歷 Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">大一時期</span>
+          <h3>大學課程與實作專案</h3>
+          <p>修習計算機概論、程式設計與醫學資訊相關基礎課程，開始練習程式設計與GitHub 版本控制實作。</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">高中時期</span>
+          <h3>高中課程、社團或比賽經歷</h3>
+          <p>參與選修生物、化學與物理探究實作，擔任班長與康輔社副社長，並曾獲音樂獎比賽第三名及班際排球比賽冠軍，培養團隊溝通、實驗設計與資料整理能力。</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-date">國中時期</span>
+          <h3>國中學習與活動經歷</h3>
+          <p>國中時期認真投入各學科學習，培養穩固的基礎能力與自主學習習慣；同時積極參與班級事務與校園團隊活動，在合作中學習溝通協調與主動負責的態度。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品集區塊 -->
+    <section id="projects">
+      <h2 class="section-title">學習成果作品集 Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <span class="project-tag">113-1 課程學習成果</span>
+            <h3>選修生物 —器官解剖與構造觀察探究</h3>
+            <p class="project-role">主要習得能力:系統思考 規劃執行</p>
+            <p>透過實際解剖與顯微觀察比較器官組織構造，系統化整理實驗步驟、觀察重點與生理功能關聯。</p>
+          </div>
+          <div>
+            <button class="project-btn" onclick="openProject('bio')">查看成果說明 →</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-tag">113-2 課程學習成果</span>
+            <h3>化學探究 —不同油脂對冷製皂酸鹼值影響</h3>
+            <p class="project-role">主要習得能力:團隊合作 溝通表達</p>
+            <p>控制反應條件比較多種植物油脂製成冷製皂後的 pH 值變化，分析皂化反應程度與特性差異。</p>
+          </div>
+          <div>
+            <button class="project-btn" onclick="openProject('chem')">查看成果說明 →</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="project-tag">113-1 課程學習成果 物理探究</span>
+            <h3>光照強度與距離關係實驗</h3>
+            <p class="project-role">主要習得能力:團隊合作 問題解決</p>
+            <p>量測不同距離下的光照度數值，運用試算表建立趨勢線模型，驗證光照強度與距離的平方反比關係。</p>
+          </div>
+          <div>
+            <button class="project-btn" onclick="openProject('phys')">查看成果說明 →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 鄭瑋菱 | Personal Portfolio</p>
+  </footer>
+
+  <!-- 作品詳細說明彈出視窗 -->
+  <div id="projectModal" class="modal-overlay" onclick="closeModalOnBg(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeProject()">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const projectDetails = {
+      bio: {
+        tag: "113-1 課程學習成果",
+        title: "選修生物 —器官解剖與構造觀察探究",
+        role: "主要習得能力:系統思考 規劃執行",
+        goal: "透過實際解剖豬心等哺乳類器官，對照課本平面圖與立體真實構造，理解瓣膜、心室壁厚度與血液循環流向的關聯。",
+        method: "依序進行外觀辨識、沿冠狀溝與室間隔進行解剖切開，並記錄左右心室心肌厚度差異與瓣膜開合方向。",
+        result: "成功辨識主動脈、肺動脈與二尖瓣、三尖瓣構造，整理出完整的解剖圖解對照表與實驗觀察紀錄報告。"
+      },
+      chem: {
+        tag: "113-2 課程學習成果",
+        title: "化學探究 —不同油脂對冷製皂酸鹼值影響",
+        role: "主要習得能力:團隊合作 溝通表達",
+        goal: "探討不同種類植物油脂在相同皂化條件下製成冷製皂後，熟成期間酸鹼值（pH）的變化差異。",
+        method: "固定氫氧化鈉濃度、攪拌溫度與熟成天數，分別使用橄欖油、椰子油與棕櫚油製作樣本，定期以 pH 計量測。",
+        result: "比較各組 pH 下降曲線與成皂硬度，歸納出不同脂肪酸組成對皂化速率與溫和度的影響。"
+      },
+      phys: {
+        tag: "113-1 課程學習成果 物理探究",
+        title: "光照強度與距離關係實驗",
+        role: "主要習得能力:團隊合作 問題解決",
+        goal: "在暗室環境中驗證點光源的光照度（Lux）是否隨距離平方呈反比遞減。",
+        method: "使用固定亮度光源，每隔固定距離量測照度計數值，排除環境雜散光干擾後將數據匯入 Excel。",
+        result: "繪製光照強度對距離的散布圖並建立冪次趨勢線，確認指數趨近於 -2，吻合平方反比定律。"
+      }
+    };
+
+    function openProject(key) {
+      const item = projectDetails[key];
+      document.getElementById("modalContent").innerHTML = `
+        <span class="project-tag">${item.tag}</span>
+        <h3>${item.title}</h3>
+        <p class="project-role">${item.role}</p>
+        <div class="modal-section">
+          <h4>一、探究目的</h4>
+          <p>${item.goal}</p>
+        </div>
+        <div class="modal-section">
+          <h4>二、實驗與分析方法</h4>
+          <p>${item.method}</p>
+        </div>
+        <div class="modal-section">
+          <h4>三、成果與結論</h4>
+          <p>${item.result}</p>
+        </div>
+      `;
+      document.getElementById("projectModal").classList.add("active");
+    }
+
+    function closeProject() {
+      document.getElementById("projectModal").classList.remove("active");
+    }
+
+    function closeModalOnBg(event) {
+      if (event.target.id === "projectModal") {
+        closeProject();
+      }
+    }
+  </script>
+
+</body>
+</html>
